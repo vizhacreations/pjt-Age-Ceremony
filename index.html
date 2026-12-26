@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nithya's Manjal Neerattu Vizha | E-Invitation</title>
+  <meta name="description"
+    content="You are cordially invited to the Manjal Neerattu Vizha (Puberty Function Ceremony) of our dear daughter Nithya on Tuesday, 18 January 2028 at Sri Venkatesa Mahal, K.K. Nagar, Chennai.">
+
+  <!-- Refined Traditional Tamil Serif, Calligraphy & Editorial Serif Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+Tamil:wght@600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="is-intro-active">
+  <!-- ========================================================================
+       OPENING INTERACTIVE CEREMONY: Tap to Shower Flower Blessings + BGM!
+       ======================================================================== -->
+  <div class="blessing-overlay" id="blessingOverlay" role="dialog" aria-modal="true"
+    aria-label="Tap to shower flower blessings and enter Nithya's invitation">
+    <!-- Ambient light wash & soft golden rays fanning down onto her head -->
+    <div class="blessing-rays" id="blessingRays" aria-hidden="true"></div>
+
+    <!-- Corner floral frames (stationary <img> inside animated wrapper) -->
+    <div class="intro-floral intro-floral-tl" aria-hidden="true">
+      <div class="sway-tl">
+        <img src="assets/floral-top-left.jpg" alt="" class="cutout-soft" loading="eager">
+      </div>
+    </div>
+    <div class="intro-floral intro-floral-tr" aria-hidden="true">
+      <div class="sway-tr">
+        <img src="assets/floral-top-right.jpg" alt="" class="cutout-soft" loading="eager">
+      </div>
+    </div>
+
+    <!-- Dedicated Canvas for the Lush Falling Flower-Blessing Snow Shower -->
+    <canvas class="blessing-canvas" id="blessingCanvas" aria-hidden="true"></canvas>
+
+    <div class="blessing-stage" id="blessingStage">
+      <div class="blessing-header" id="blessingHeader">
+        <p class="intro-tamil" lang="ta">அன்புடன் அழைக்கிறோம்</p>
+        <p class="intro-sub">Nithya’s Manjal Neerattu Vizha</p>
+      </div>
+
+      <!-- Status whisper changing softly after tap -->
+      <p class="blessing-status" id="blessingStatus" aria-live="polite"></p>
+
+      <!-- Centered Female Character inside Sacred Golden Arch Halo -->
+      <div class="intro-girl-stage" id="introGirlStage" role="button" tabindex="0"
+        aria-label="Tap to shower flowers on Nithya and open the invitation">
+        <div class="intro-arch-halo" aria-hidden="true"></div>
+
+        <!-- Delicate jasmine & lotus blossoms that descend and land gently on her head & shoulders -->
+        <div class="head-blessing-layer" id="headBlessingLayer" aria-hidden="true"></div>
+
+        <div class="intro-girl-breathe">
+          <img src="assets/girl-back.png"
+            alt="Illustrated South Indian girl viewed from behind waiting for flower blessings" class="intro-girl-img"
+            loading="eager">
+        </div>
+      </div>
+
+      <!-- Tap-to-Bless Call to Action -->
+      <div class="blessing-cta-wrap" id="blessingCtaWrap">
+        <button type="button" class="bless-btn" id="blessBtn">
+          <span class="bless-btn-ring" aria-hidden="true"></span>
+          <span class="bless-btn-icon" aria-hidden="true">✿</span>
+          <span>Tap to Shower Blessings</span>
+          <span class="bless-btn-icon" aria-hidden="true">✿</span>
+        </button>
+      </div>
+    </div>
+
+    <button type="button" class="intro-skip-btn" id="introSkipBtn">Skip intro →</button>
+  </div>
+
+  <!-- Soft Silk Transition Flash between Blessing Intro & Invitation -->
+  <div class="transition-veil" id="transitionVeil" aria-hidden="true"></div>
+
+  <!-- Background Music (loops continuously) -->
+  <audio id="bgmAudio" src="assets/bgm.mp3" loop preload="auto" aria-hidden="true"></audio>
+
+  <!-- Floating Flower Music CTA (flower icon ONLY — toggles background music!) -->
+  <div class="floating-controls" id="floatingControls" aria-label="Music controls">
+    <button type="button" class="flower-music-btn" id="audioToggleBtn" aria-label="Play or mute background music"
+      aria-pressed="false" title="Play music">
+      <span class="flower-music-pulse" aria-hidden="true"></span>
+      <span class="flower-music-spin" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="28" height="28" class="flower-music-svg">
+          <g transform="translate(20,20)">
+            <ellipse cx="0" cy="-9.5" rx="4.4" ry="7.2" fill="#f7a8be" stroke="#c9973e" stroke-width="0.9" />
+            <ellipse cx="0" cy="-9.5" rx="4.4" ry="7.2" fill="#fde0e9" stroke="#c9973e" stroke-width="0.9"
+              transform="rotate(60)" />
+            <ellipse cx="0" cy="-9.5" rx="4.4" ry="7.2" fill="#f7a8be" stroke="#c9973e" stroke-width="0.9"
+              transform="rotate(120)" />
+            <ellipse cx="0" cy="-9.5" rx="4.4" ry="7.2" fill="#fde0e9" stroke="#c9973e" stroke-width="0.9"
+              transform="rotate(180)" />
+            <ellipse cx="0" cy="-9.5" rx="4.4" ry="7.2" fill="#f7a8be" stroke="#c9973e" stroke-width="0.9"
+              transform="rotate(240)" />
+            <ellipse cx="0" cy="-9.5" rx="4.4" ry="7.2" fill="#fde0e9" stroke="#c9973e" stroke-width="0.9"
+              transform="rotate(300)" />
+            <circle r="4.6" fill="#e8b84e" stroke="#8a5a18" stroke-width="0.8" />
+          </g>
+        </svg>
+      </span>
+      <span class="music-mute-slash" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <!-- Continuous Soft Watercolor Paper Canvas -->
+  <div class="watercolor-backdrop" aria-hidden="true">
+    <div class="wash wash-character-pearl"></div>
+    <div class="wash wash-blush-top"></div>
+    <div class="wash wash-blush-mid"></div>
+    <div class="wash wash-peach-low"></div>
+    <div class="wash wash-gold-glow"></div>
+    <div class="paper-grain"></div>
+
+    <svg class="light-ribbon ribbon-calendar" id="ribbonCalendar" viewBox="0 0 1200 420" fill="none"
+      preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ribbonGold" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#fff8ea" stop-opacity="0" />
+          <stop offset="28%" stop-color="#fff2d0" stop-opacity="0.72" />
+          <stop offset="56%" stop-color="#f3da96" stop-opacity="0.9" />
+          <stop offset="84%" stop-color="#fff8e8" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#fff8ea" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path d="M-40,285 C240,395 560,340 860,185 C1015,105 1135,90 1250,120" stroke="url(#ribbonGold)" stroke-width="18"
+        stroke-linecap="round" opacity="0.58" />
+      <path d="M-20,305 C260,405 585,332 880,175 C1025,100 1140,95 1240,130" stroke="url(#ribbonGold)"
+        stroke-width="3.5" stroke-linecap="round" opacity="0.82" />
+    </svg>
+
+    <svg class="light-ribbon ribbon-family" id="ribbonFamily" viewBox="0 0 1200 360" fill="none"
+      preserveAspectRatio="none">
+      <path d="M-60,165 C260,45 580,260 920,135 C1070,80 1165,105 1260,145" stroke="url(#ribbonGold)" stroke-width="14"
+        stroke-linecap="round" opacity="0.48" />
+      <path d="M-40,185 C275,70 595,250 935,140 C1085,88 1175,118 1260,158" stroke="url(#ribbonGold)" stroke-width="3"
+        stroke-linecap="round" opacity="0.72" />
+    </svg>
+  </div>
+
+  <!-- Delicate Right-Edge Golden Scroll Progress Thread -->
+  <div class="story-thread" aria-hidden="true">
+    <div class="story-thread-fill" id="storyThreadFill">
+      <span class="story-thread-petal"></span>
+    </div>
+  </div>
+
+  <!-- Global 60fps Ambient Tumbling Rose Petals & Golden Bokeh Motes -->
+  <canvas class="petal-canvas" id="petalCanvas" aria-hidden="true"></canvas>
+
+  <!-- Persistent Left-Side Illustrated Character (stationary cutout <img> inside animated wrapper!) -->
+  <aside class="character-stage" id="characterStage" aria-hidden="true">
+    <div class="character-arch-glow"></div>
+    <div class="character-inner" id="characterInner">
+      <div class="character-sway">
+        <img src="assets/girl-back.png"
+          alt="Illustrated South Indian girl from behind wearing a traditional pink silk half saree with gold zari borders and jasmine flowers in her braid"
+          class="girl-illustration" id="girlIllustration" loading="eager" decoding="async">
+        <svg class="pallu-shimmer" viewBox="0 0 400 600" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="palluSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffeab3" stop-opacity="0" />
+              <stop offset="50%" stop-color="#fff7d8" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="#ffeab3" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path class="shimmer-path" d="M238,162 C222,272 182,350 116,438" stroke="url(#palluSheen)" stroke-width="18"
+            stroke-linecap="round" />
+          <path class="shimmer-path shimmer-delay" d="M252,172 C238,295 204,392 152,504" stroke="url(#palluSheen)"
+            stroke-width="10" stroke-linecap="round" />
+          <path class="shimmer-path shimmer-delay-2" d="M182,456 C140,518 108,556 84,586" stroke="url(#palluSheen)"
+            stroke-width="12" stroke-linecap="round" />
+        </svg>
+      </div>
+      <span class="braid-sparkle bs-1">✦</span>
+      <span class="braid-sparkle bs-2">✧</span>
+      <span class="braid-sparkle bs-3">✦</span>
+      <span class="braid-sparkle bs-4">✧</span>
+    </div>
+  </aside>
+
+  <!-- Opening Top Floral Garlands (ALL animations on inner wrapper <div>, <img> stays stationary!) -->
+  <div class="doc-floral floral-top-left" id="floralTopLeft" aria-hidden="true">
+    <div class="sway-tl">
+      <img src="assets/floral-top-left.jpg" alt="" class="cutout-soft" loading="eager">
+    </div>
+  </div>
+
+  <div class="doc-floral floral-top-right" id="floralTopRight" aria-hidden="true">
+    <div class="sway-tr">
+      <img src="assets/floral-top-right.jpg" alt="" class="cutout-soft" loading="eager">
+    </div>
+  </div>
+
+  <!-- Continuous Storybook Main Flow -->
+  <main class="story-main" id="storyMain">
+
+    <!-- 1. HERO SECTION -->
+    <section class="story-section hero-section" id="hero" aria-label="Invitation Opening">
+      <div class="section-inner hero-inner">
+
+        <div class="ornament-divider hero-item" aria-hidden="true">
+          <svg viewBox="0 0 320 44" class="ornament-svg draw-svg">
+            <line x1="16" y1="30" x2="122" y2="30" stroke="#c9973e" stroke-width="1.3" opacity="0.85" pathLength="1" />
+            <line x1="198" y1="30" x2="304" y2="30" stroke="#c9973e" stroke-width="1.3" opacity="0.85" pathLength="1" />
+            <circle cx="122" cy="30" r="2.2" fill="#c9973e" class="draw-dot" />
+            <circle cx="198" cy="30" r="2.2" fill="#c9973e" class="draw-dot" />
+            <path d="M160,9 C166,15 166,24 160,30 C154,24 154,15 160,9 Z" fill="none" stroke="#c9973e"
+              stroke-width="1.5" pathLength="1" />
+            <path d="M160,30 C150,27 144,21 144,14 C151,15 157,21 160,30 Z" fill="none" stroke="#c9973e"
+              stroke-width="1.4" pathLength="1" />
+            <path d="M160,30 C170,27 176,21 176,14 C169,15 163,21 160,30 Z" fill="none" stroke="#c9973e"
+              stroke-width="1.4" pathLength="1" />
+            <path d="M153,30 C143,32 135,29 130,23 C139,21 148,24 153,30 Z" fill="none" stroke="#c9973e"
+              stroke-width="1.25" pathLength="1" />
+            <path d="M167,30 C177,32 185,29 190,23 C181,21 172,24 167,30 Z" fill="none" stroke="#c9973e"
+              stroke-width="1.25" pathLength="1" />
+            <circle cx="160" cy="22" r="2" fill="#d4a654" class="draw-dot" />
+          </svg>
+        </div>
+
+        <p class="hero-kicker hero-item">You are cordially invited to the</p>
+
+        <h1 class="tamil-title hero-item" lang="ta">
+          மஞ்சள் நீராட்டு விழா
+        </h1>
+
+        <p class="hero-subtitle hero-item">Puberty Function Ceremony</p>
+
+        <div class="flourish-mini hero-item" aria-hidden="true">
+          <svg viewBox="0 0 200 22" class="flourish-svg draw-svg">
+            <path d="M10,11 L76,11 M124,11 L190,11" stroke="#c9973e" stroke-width="1.2" opacity="0.82" pathLength="1" />
+            <path d="M80,11 C86,4 94,4 100,11 C106,4 114,4 120,11 C114,18 106,18 100,11 C94,18 86,18 80,11 Z"
+              fill="none" stroke="#c9973e" stroke-width="1.3" pathLength="1" />
+            <circle cx="100" cy="11" r="2" fill="#c9973e" class="draw-dot" />
+          </svg>
+        </div>
+
+        <p class="daughter-label hero-item">Our Dear Daughter</p>
+
+        <div class="name-row hero-item">
+          <svg class="name-sprig sprig-left" viewBox="0 0 56 54" aria-hidden="true">
+            <path d="M48,46 C36,36 24,22 14,8" stroke="#9aa04b" stroke-width="1.6" fill="none" stroke-linecap="round" />
+            <path d="M36,34 C26,34 18,30 14,24 C24,23 31,27 36,34 Z" fill="#a8ad4d" />
+            <path d="M30,26 C31,16 35,10 41,7 C40,16 36,22 30,26 Z" fill="#909840" />
+            <path d="M22,19 C14,19 8,16 4,11 C13,10 19,13 22,19 Z" fill="#b4b85e" />
+            <path d="M42,40 C34,44 26,43 20,39 C28,35 36,36 42,40 Z" fill="#9aa04b" />
+            <path d="M16,12 C17,6 20,3 24,2 C23,8 20,11 16,12 Z" fill="#a8ad4d" />
+          </svg>
+
+          <h2 class="daughter-name" id="daughterName">Nithya’s</h2>
+
+          <svg class="name-sprig sprig-right" viewBox="0 0 56 54" aria-hidden="true">
+            <path d="M48,46 C36,36 24,22 14,8" stroke="#9aa04b" stroke-width="1.6" fill="none" stroke-linecap="round" />
+            <path d="M36,34 C26,34 18,30 14,24 C24,23 31,27 36,34 Z" fill="#a8ad4d" />
+            <path d="M30,26 C31,16 35,10 41,7 C40,16 36,22 30,26 Z" fill="#909840" />
+            <path d="M22,19 C14,19 8,16 4,11 C13,10 19,13 22,19 Z" fill="#b4b85e" />
+            <path d="M42,40 C34,44 26,43 20,39 C28,35 36,36 42,40 Z" fill="#9aa04b" />
+            <path d="M16,12 C17,6 20,3 24,2 C23,8 20,11 16,12 Z" fill="#a8ad4d" />
+          </svg>
+        </div>
+
+        <p class="event-english hero-item">Manjal Neerattu Vizha</p>
+
+        <!-- Mobile-only full girl illustration (stationary cutout inside animated wrapper) -->
+        <div class="mobile-hero-girl" aria-hidden="true">
+          <div class="mobile-girl-breathe">
+            <img src="assets/girl-back.png" alt="" loading="eager">
+          </div>
+        </div>
+
+        <div class="scroll-cue hero-item" aria-hidden="true">
+          <span class="scroll-cue-text">Scroll to celebrate</span>
+          <span class="scroll-cue-hint">Tap anywhere for petals</span>
+          <span class="scroll-cue-petal">
+            <svg viewBox="0 0 24 24" width="16" height="16">
+              <path d="M12,3 C17,7 19,13 12,21 C5,13 7,7 12,3 Z" fill="#e984a1" />
+              <path d="M12,6 C14,9 15,13 12,18" stroke="#fff5f8" stroke-width="1" fill="none" opacity="0.8" />
+            </svg>
+          </span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. SPECIAL ANIMATED CALENDAR SECTION (3D Flip + Traveling Flower to Date 18!) -->
+    <section class="story-section calendar-section" id="calendar" aria-label="Save the Date Calendar">
+
+      <div class="section-side-vine" id="sideVine" aria-hidden="true">
+        <div class="sway-tr">
+          <img src="assets/side-jasmine-vine.jpg" alt="" class="cutout-soft" loading="lazy">
+        </div>
+      </div>
+
+      <div class="section-inner calendar-inner">
+
+        <div class="flourish-mini scroll-draw-block" aria-hidden="true">
+          <svg viewBox="0 0 200 22" class="flourish-svg draw-svg">
+            <path d="M10,11 L76,11 M124,11 L190,11" stroke="#c9973e" stroke-width="1.2" opacity="0.82" pathLength="1" />
+            <path d="M80,11 C86,4 94,4 100,11 C106,4 114,4 120,11 C114,18 106,18 100,11 C94,18 86,18 80,11 Z"
+              fill="none" stroke="#c9973e" stroke-width="1.3" pathLength="1" />
+            <circle cx="100" cy="11" r="2" fill="#c9973e" class="draw-dot" />
+          </svg>
+        </div>
+
+        <p class="section-eyebrow anim-up">Save the Auspicious Date</p>
+
+        <div class="calendar-stage" id="calendarStage">
+
+          <div class="cal-floral cal-floral-tl" aria-hidden="true">
+            <div class="cal-floral-inner-tl">
+              <img src="assets/floral-spray.jpg" alt="" class="cutout-soft" loading="lazy">
+            </div>
+          </div>
+
+          <div class="cal-floral cal-floral-br" aria-hidden="true">
+            <div class="cal-floral-inner-br">
+              <img src="assets/floral-spray.jpg" alt="" class="cutout-soft" loading="lazy">
+            </div>
+          </div>
+
+          <div class="calendar-rings" aria-hidden="true">
+            <span class="cal-ring"></span>
+            <span class="cal-ring"></span>
+            <span class="cal-ring"></span>
+            <span class="cal-ring"></span>
+            <span class="cal-ring"></span>
+            <span class="cal-ring"></span>
+          </div>
+
+          <div class="calendar-frame" id="calendarFrame">
+            <span class="cal-corner cc-tl" aria-hidden="true"></span>
+            <span class="cal-corner cc-tr" aria-hidden="true"></span>
+            <span class="cal-corner cc-bl" aria-hidden="true"></span>
+            <span class="cal-corner cc-br" aria-hidden="true"></span>
+            <span class="cal-notch notch-bottom" aria-hidden="true"></span>
+
+            <div class="calendar-flip-deck" id="calendarFlipDeck">
+
+              <div class="cal-sheet cal-sheet-main" id="sheetJan" role="region"
+                aria-label="January 2028 Calendar highlighting Tuesday, 18 January 2028">
+                <h3 class="cal-sheet-header">January 2028</h3>
+                <div class="cal-weekdays" aria-hidden="true">
+                  <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+
+                <div class="cal-grid-wrap" id="janGridWrap">
+                  <div class="cal-grid" id="jan2028Grid" role="grid" aria-label="Days of January 2028"></div>
+
+                  <!-- Traveling Transparent Watercolor Flower (stationary <img> inside animated wrapper!) -->
+                  <div class="travelling-flower" id="travellingFlower" aria-hidden="true">
+                    <span class="flower-halo" id="flowerHalo"></span>
+                    <div class="travelling-flower-inner" id="travellingFlowerInner">
+                      <img src="assets/bloom-date-18.jpg" alt="" class="cutout-soft">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <button type="button" class="replay-bloom-btn" id="replayCalendarBtn"
+            aria-label="Replay traveling flower animation">
+            <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+              <path d="M16.5,10 A6.5,6.5 0 1 1 14.5,5.2" fill="none" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" />
+              <path d="M14.7,2.4 L14.9,5.6 L11.7,5.4" fill="none" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Replay flower journey</span>
+          </button>
+        </div>
+
+        <div class="event-details-pill" id="eventDetailsPill">
+          <div class="pill-half pill-date">
+            <span class="pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <rect x="4" y="6" width="20" height="18" rx="3.5" stroke="#992844" stroke-width="1.8" />
+                <line x1="4" y1="11.5" x2="24" y2="11.5" stroke="#992844" stroke-width="1.8" />
+                <line x1="9" y1="3.5" x2="9" y2="8" stroke="#992844" stroke-width="1.8" stroke-linecap="round" />
+                <line x1="19" y1="3.5" x2="19" y2="8" stroke="#992844" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="9.5" cy="16" r="1.2" fill="#992844" />
+                <circle cx="14" cy="16" r="1.2" fill="#992844" />
+                <circle cx="18.5" cy="16" r="1.2" fill="#992844" />
+                <circle cx="9.5" cy="20" r="1.2" fill="#992844" />
+                <circle cx="14" cy="20" r="1.5" fill="#df5b7e" />
+              </svg>
+            </span>
+            <div class="pill-text">
+              <span class="pill-label">Tuesday,</span>
+              <strong class="pill-value">18 January 2028</strong>
+            </div>
+          </div>
+
+          <span class="pill-divider" aria-hidden="true"></span>
+
+          <div class="pill-half pill-time">
+            <span class="pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <circle cx="14" cy="14" r="10" stroke="#992844" stroke-width="1.8" />
+                <path d="M14,8.2 L14,14 L18.2,16.5" stroke="#992844" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div class="pill-text">
+              <span class="pill-label">Muhurtham</span>
+              <strong class="pill-value">10:30 AM</strong>
+            </div>
+          </div>
+
+          <span class="pill-bottom-flower" aria-hidden="true">
+            <svg viewBox="0 0 64 38" width="54" height="32">
+              <path d="M22,20 C12,18 6,13 4,9 C12,10 19,14 22,20 Z" fill="#9ea656" />
+              <path d="M42,20 C52,18 58,13 60,9 C52,10 45,14 42,20 Z" fill="#9ea656" />
+              <path d="M20,24 C10,27 5,25 3,21 C11,20 17,21 20,24 Z" fill="#b4ba6f" />
+              <path d="M44,24 C54,27 59,25 61,21 C53,20 47,21 44,24 Z" fill="#b4ba6f" />
+              <g transform="translate(32,19)">
+                <ellipse cx="0" cy="-9" rx="4.5" ry="7.5" fill="#fffaf2" stroke="#d9b97c" stroke-width="0.9" />
+                <ellipse cx="0" cy="-9" rx="4.5" ry="7.5" fill="#fffaf2" stroke="#d9b97c" stroke-width="0.9"
+                  transform="rotate(60)" />
+                <ellipse cx="0" cy="-9" rx="4.5" ry="7.5" fill="#fffaf2" stroke="#d9b97c" stroke-width="0.9"
+                  transform="rotate(120)" />
+                <ellipse cx="0" cy="-9" rx="4.5" ry="7.5" fill="#fffaf2" stroke="#d9b97c" stroke-width="0.9"
+                  transform="rotate(180)" />
+                <ellipse cx="0" cy="-9" rx="4.5" ry="7.5" fill="#fffaf2" stroke="#d9b97c" stroke-width="0.9"
+                  transform="rotate(240)" />
+                <ellipse cx="0" cy="-9" rx="4.5" ry="7.5" fill="#fffaf2" stroke="#d9b97c" stroke-width="0.9"
+                  transform="rotate(300)" />
+                <circle r="4" fill="#ebc568" />
+                <circle r="2" fill="#d99f33" />
+              </g>
+            </svg>
+          </span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. VENUE SECTION -->
+    <section class="story-section venue-section" id="venue" aria-label="Venue Details">
+      <div class="section-inner venue-inner">
+
+        <div class="flourish-mini scroll-draw-block" aria-hidden="true">
+          <svg viewBox="0 0 200 22" class="flourish-svg draw-svg">
+            <path d="M10,11 L76,11 M124,11 L190,11" stroke="#c9973e" stroke-width="1.2" opacity="0.82" pathLength="1" />
+            <path d="M80,11 C86,4 94,4 100,11 C106,4 114,4 120,11 C114,18 106,18 100,11 C94,18 86,18 80,11 Z"
+              fill="none" stroke="#c9973e" stroke-width="1.3" pathLength="1" />
+            <circle cx="100" cy="11" r="2" fill="#c9973e" class="draw-dot" />
+          </svg>
+        </div>
+
+        <div class="venue-layout">
+          <div class="venue-card anim-from-left">
+            <div class="venue-eyebrow">
+              <svg class="mini-sprig" viewBox="0 0 28 16" aria-hidden="true">
+                <path d="M26,12 C18,10 10,7 2,4" stroke="#9aa04b" stroke-width="1.2" fill="none" />
+                <path d="M18,10 C15,4 11,2 7,2 C9,7 13,10 18,10 Z" fill="#a8ad4d" />
+                <path d="M12,8 C9,12 5,13 2,13 C5,9 8,8 12,8 Z" fill="#909840" />
+              </svg>
+
+              <span class="venue-pin-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 28" width="22" height="26" fill="none">
+                  <path d="M12,2 C6.48,2 2,6.48 2,12 C2,18.75 12,26 12,26 C12,26 22,18.75 22,12 C22,6.48 17.52,2 12,2 Z"
+                    fill="#d85478" />
+                  <circle cx="12" cy="11.5" r="4" fill="#fff7f5" />
+                </svg>
+              </span>
+
+              <span class="venue-label">Venue</span>
+
+              <svg class="mini-sprig flip-x" viewBox="0 0 28 16" aria-hidden="true">
+                <path d="M26,12 C18,10 10,7 2,4" stroke="#9aa04b" stroke-width="1.2" fill="none" />
+                <path d="M18,10 C15,4 11,2 7,2 C9,7 13,10 18,10 Z" fill="#a8ad4d" />
+                <path d="M12,8 C9,12 5,13 2,13 C5,9 8,8 12,8 Z" fill="#909840" />
+              </svg>
+            </div>
+
+            <h3 class="venue-name">Sri Venkatesa Mahal</h3>
+
+            <address class="venue-address">
+              No. 24, Anna Salai, K.K. Nagar,<br>
+              Chennai – 600 078
+            </address>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Sri+Venkatesa+Mahal+No.+24+Anna+Salai+K.K.+Nagar+Chennai+600078"
+              target="_blank" rel="noopener noreferrer" class="maps-btn" data-maps-link="true">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true" class="maps-btn-pin">
+                <path
+                  d="M10,1.8 C6.13,1.8 3,4.93 3,8.8 C3,13.6 10,18.4 10,18.4 C10,18.4 17,13.6 17,8.8 C17,4.93 13.87,1.8 10,1.8 Z"
+                  stroke="currentColor" stroke-width="1.6" />
+                <circle cx="10" cy="8.6" r="2.5" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+              <span>View on Maps</span>
+            </a>
+          </div>
+
+          <div class="venue-illustration">
+            <div class="mandapam-outer">
+              <div class="mandapam-stage anim-from-right" id="mandapamStage">
+                <img src="assets/venue-mandapam.jpg"
+                  alt="Watercolor illustration of Sri Venkatesa Mahal traditional South Indian mandapam decorated with pink floral garlands and terracotta potted plants"
+                  class="mandapam-img cutout-soft" loading="lazy">
+              </div>
+              <span class="mandapam-glow" aria-hidden="true"></span>
+              <span class="mandapam-mote mm-1" aria-hidden="true">✦</span>
+              <span class="mandapam-mote mm-2" aria-hidden="true">✧</span>
+              <span class="mandapam-mote mm-3" aria-hidden="true">✦</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. PROGRAMME SECTION -->
+    <section class="story-section programme-section" id="programme" aria-label="Celebration Programme Timeline">
+      <div class="section-inner programme-inner">
+
+        <div class="programme-heading-wrap">
+          <div class="prog-floral-wrap pf-left anim-up" aria-hidden="true">
+            <div class="sway-tl">
+              <img src="assets/floral-spray.jpg" alt="" class="cutout-soft" loading="lazy">
+            </div>
+          </div>
+
+          <h3 class="programme-heading anim-up">Programme</h3>
+
+          <div class="prog-floral-wrap pf-right anim-up" aria-hidden="true">
+            <div class="sway-tr">
+              <img src="assets/floral-spray.jpg" alt="" class="cutout-soft" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline" id="programmeTimeline">
+          <div class="timeline-track" aria-hidden="true">
+            <span class="timeline-track-fill" id="timelineTrackFill"></span>
+          </div>
+
+          <article class="timeline-item" data-step="1">
+            <div class="timeline-medallion">
+              <svg class="scallop-frame draw-svg" viewBox="0 0 112 96" aria-hidden="true">
+                <path
+                  d="M56,5 C69,5 77,11 81,18 C94,18 104,29 104,42 C104,53 97,61 90,65 C89,78 78,88 64,88 C60,88 58,87 56,85 C54,87 52,88 48,88 C34,88 23,78 22,65 C15,61 8,53 8,42 C8,29 18,18 31,18 C35,11 43,5 56,5 Z"
+                  fill="#fffcf7" stroke="#c9973e" stroke-width="1.6" pathLength="1" />
+              </svg>
+              <div class="prog-art-wrap icon-float-1">
+                <img src="assets/prog-turmeric.jpg"
+                  alt="Traditional brass uruli filled with turmeric powder, kumkum, and jasmine buds"
+                  class="prog-art cutout-soft" loading="lazy">
+              </div>
+              <span class="turmeric-spark" aria-hidden="true">✦</span>
+            </div>
+            <div class="timeline-copy">
+              <h4 class="event-title">Mangala Snanam</h4>
+              <p class="event-time">10:00 AM</p>
+            </div>
+          </article>
+
+          <article class="timeline-item" data-step="2">
+            <div class="timeline-medallion">
+              <svg class="scallop-frame draw-svg" viewBox="0 0 112 96" aria-hidden="true">
+                <path
+                  d="M56,5 C69,5 77,11 81,18 C94,18 104,29 104,42 C104,53 97,61 90,65 C89,78 78,88 64,88 C60,88 58,87 56,85 C54,87 52,88 48,88 C34,88 23,78 22,65 C15,61 8,53 8,42 C8,29 18,18 31,18 C35,11 43,5 56,5 Z"
+                  fill="#fffcf7" stroke="#c9973e" stroke-width="1.6" pathLength="1" />
+              </svg>
+              <div class="prog-art-wrap icon-float-2">
+                <img src="assets/prog-vilakku.jpg" alt="Ornate South Indian brass peacock kuthu vilakku lamp"
+                  class="prog-art cutout-soft" loading="lazy">
+              </div>
+              <span class="vilakku-flame-halo" aria-hidden="true"></span>
+            </div>
+            <div class="timeline-copy">
+              <h4 class="event-title">Manjal Neerattu Vizha</h4>
+              <p class="event-time">10:30 AM</p>
+            </div>
+          </article>
+
+          <article class="timeline-item" data-step="3">
+            <div class="timeline-medallion">
+              <svg class="scallop-frame draw-svg" viewBox="0 0 112 96" aria-hidden="true">
+                <path
+                  d="M56,5 C69,5 77,11 81,18 C94,18 104,29 104,42 C104,53 97,61 90,65 C89,78 78,88 64,88 C60,88 58,87 56,85 C54,87 52,88 48,88 C34,88 23,78 22,65 C15,61 8,53 8,42 C8,29 18,18 31,18 C35,11 43,5 56,5 Z"
+                  fill="#fffcf7" stroke="#c9973e" stroke-width="1.6" pathLength="1" />
+              </svg>
+              <div class="prog-art-wrap icon-float-3">
+                <img src="assets/prog-lunch.jpg"
+                  alt="Traditional South Indian banana leaf feast with gold cutlery and blush rose"
+                  class="prog-art cutout-soft" loading="lazy">
+              </div>
+            </div>
+            <div class="timeline-copy">
+              <h4 class="event-title">Lunch</h4>
+              <p class="event-time">12:30 PM</p>
+            </div>
+          </article>
+
+          <article class="timeline-item" data-step="4">
+            <div class="timeline-medallion">
+              <svg class="scallop-frame draw-svg" viewBox="0 0 112 96" aria-hidden="true">
+                <path
+                  d="M56,5 C69,5 77,11 81,18 C94,18 104,29 104,42 C104,53 97,61 90,65 C89,78 78,88 64,88 C60,88 58,87 56,85 C54,87 52,88 48,88 C34,88 23,78 22,65 C15,61 8,53 8,42 C8,29 18,18 31,18 C35,11 43,5 56,5 Z"
+                  fill="#fffcf7" stroke="#c9973e" stroke-width="1.6" pathLength="1" />
+              </svg>
+              <div class="prog-art-wrap icon-float-4">
+                <img src="assets/prog-blessings.jpg"
+                  alt="Traditional blessing hands showering rose petals and jasmine onto a pink lotus"
+                  class="prog-art cutout-soft" loading="lazy">
+              </div>
+              <span class="blessing-drop bd-1" aria-hidden="true"></span>
+              <span class="blessing-drop bd-2" aria-hidden="true"></span>
+            </div>
+            <div class="timeline-copy">
+              <h4 class="event-title">Get-together &amp; Blessings</h4>
+              <p class="event-time">01:30 PM</p>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. FAMILY INVITATION CLOSING SECTION -->
+    <section class="story-section family-section" id="family" aria-label="Family Invitation">
+      <div class="section-inner family-inner">
+
+        <div class="flourish-mini scroll-draw-block" aria-hidden="true">
+          <svg viewBox="0 0 200 22" class="flourish-svg draw-svg">
+            <path d="M10,11 L76,11 M124,11 L190,11" stroke="#c9973e" stroke-width="1.2" opacity="0.82" pathLength="1" />
+            <path d="M80,11 C86,4 94,4 100,11 C106,4 114,4 120,11 C114,18 106,18 100,11 C94,18 86,18 80,11 Z"
+              fill="none" stroke="#c9973e" stroke-width="1.3" pathLength="1" />
+            <circle cx="100" cy="11" r="2" fill="#c9973e" class="draw-dot" />
+          </svg>
+        </div>
+
+        <p class="family-message anim-up">
+          <span class="msg-line">With the blessings of our family,</span>
+          <span class="msg-line">we warmly invite you to join us for our daughter’s</span>
+          <strong class="family-highlight msg-line">Manjal Neerattu Vizha</strong>
+          <span class="msg-line">and shower her with your</span>
+          <span class="msg-line">love, blessings and good wishes.</span>
+        </p>
+
+        <div class="flourish-mini scroll-draw-block" aria-hidden="true">
+          <svg viewBox="0 0 200 22" class="flourish-svg draw-svg">
+            <path d="M10,11 L76,11 M124,11 L190,11" stroke="#c9973e" stroke-width="1.2" opacity="0.82" pathLength="1" />
+            <path d="M80,11 C86,4 94,4 100,11 C106,4 114,4 120,11 C114,18 106,18 100,11 C94,18 86,18 80,11 Z"
+              fill="none" stroke="#c9973e" stroke-width="1.3" pathLength="1" />
+            <circle cx="100" cy="11" r="2" fill="#c9973e" class="draw-dot" />
+          </svg>
+        </div>
+
+        <p class="with-love anim-up">With love,</p>
+
+        <div class="family-banner-wrap anim-up">
+          <svg class="banner-sprig sprig-left" viewBox="0 0 56 54" aria-hidden="true">
+            <path d="M48,46 C36,36 24,22 14,8" stroke="#9aa04b" stroke-width="1.6" fill="none" stroke-linecap="round" />
+            <path d="M36,34 C26,34 18,30 14,24 C24,23 31,27 36,34 Z" fill="#a8ad4d" />
+            <path d="M30,26 C31,16 35,10 41,7 C40,16 36,22 30,26 Z" fill="#909840" />
+            <path d="M22,19 C14,19 8,16 4,11 C13,10 19,13 22,19 Z" fill="#b4b85e" />
+            <path d="M42,40 C34,44 26,43 20,39 C28,35 36,36 42,40 Z" fill="#9aa04b" />
+          </svg>
+
+          <div class="family-banner">
+            <p class="parents-names">Mr. R. Manimaran &amp; Mrs. S. Latha</p>
+            <p class="and-family">and Family</p>
+          </div>
+
+          <svg class="banner-sprig sprig-right" viewBox="0 0 56 54" aria-hidden="true">
+            <path d="M48,46 C36,36 24,22 14,8" stroke="#9aa04b" stroke-width="1.6" fill="none" stroke-linecap="round" />
+            <path d="M36,34 C26,34 18,30 14,24 C24,23 31,27 36,34 Z" fill="#a8ad4d" />
+            <path d="M30,26 C31,16 35,10 41,7 C40,16 36,22 30,26 Z" fill="#909840" />
+            <path d="M22,19 C14,19 8,16 4,11 C13,10 19,13 22,19 Z" fill="#b4b85e" />
+            <path d="M42,40 C34,44 26,43 20,39 C28,35 36,36 42,40 Z" fill="#9aa04b" />
+          </svg>
+        </div>
+
+        <div class="closing-lotus scroll-draw-block" aria-hidden="true">
+          <svg viewBox="0 0 64 30" width="56" height="28" class="draw-svg lotus-breathe">
+            <path d="M32,4 C37,10 37,19 32,25 C27,19 27,10 32,4 Z" fill="none" stroke="#c9973e" stroke-width="1.4"
+              pathLength="1" />
+            <path d="M32,25 C22,22 16,16 17,9 C24,11 29,17 32,25 Z" fill="none" stroke="#c9973e" stroke-width="1.3"
+              pathLength="1" />
+            <path d="M32,25 C42,22 48,16 47,9 C40,11 35,17 32,25 Z" fill="none" stroke="#c9973e" stroke-width="1.3"
+              pathLength="1" />
+            <circle cx="32" cy="17" r="1.9" fill="#c9973e" class="draw-dot" />
+          </svg>
+        </div>
+
+        <button type="button" class="replay-intro-link anim-up" id="replayIntroBtn">
+          Replay flower blessing shower
+        </button>
+
+        <!-- Vizha Creations Instagram Credit Chip & CTA -->
+        <div class="creator-credit-wrap anim-up">
+          <a href="https://www.instagram.com/vizha_creations/" target="_blank" rel="noopener noreferrer"
+            class="vizha-chip" aria-label="Made with love by vizha_creations on Instagram">
+            <svg class="ig-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="12" cy="12" r="4.3" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="17.5" cy="6.6" r="1.2" fill="currentColor" />
+            </svg>
+            <span class="vizha-text">
+              Made with <span class="vizha-heart" aria-hidden="true">♥</span> by <strong>vizha_creations</strong>
+            </span>
+            <svg class="ig-arrow" viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
+              <path d="M4.5,11.5 L11.5,4.5 M6,4.5 L11.5,4.5 L11.5,10" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+
+      </div>
+
+      <div class="closing-floral-br" id="closingFloral" aria-hidden="true">
+        <div class="sway-tl">
+          <img src="assets/floral-bottom-right.jpg" alt="" class="cutout-soft" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+
+</html>
